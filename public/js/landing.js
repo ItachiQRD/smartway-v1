@@ -168,8 +168,8 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
             <div class="lp-feature-viz">${miniKpiSvg()}</div>
             <div class="lp-feature-body">
               <span class="f-icon">${ICONS.chart}</span>
-              <h3>Pilotage temps reel</h3>
-              <p>Frequentation, performance des rayons et heatmap des flux, rafraichis en continu pour le manager.</p>
+              <h3>Flux &amp; heatmap</h3>
+              <p>Frequentation et zones chaudes du magasin, rafraichies en continu pour le manager.</p>
             </div>
           </div>
           <div class="lp-feature reveal">

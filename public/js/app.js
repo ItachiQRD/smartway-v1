@@ -115,16 +115,15 @@ async function enterApp(hash) {
           <div class="logo"><span class="logo-mark">S</span> SmartWay</div>
         </div>
         <div class="right">
-          <button class="btn btn-secondary btn-sm guide-launch" id="guide-btn" type="button">▶ Presentation</button>
-          <div class="role-switch" id="role-switch">
+          <button class="btn btn-secondary btn-sm guide-launch" id="guide-btn" type="button" title="Presentation guidee">▶ <span class="guide-label">Presentation</span></button>
+          <div class="role-switch" id="role-switch" role="tablist" aria-label="Changer d'espace">
             ${Object.entries(ROLE_LABEL)
               .map(
                 ([key, label]) =>
-                  `<button type="button" class="role-btn ${key} ${session.role === key ? "active" : ""}" data-role="${key}" title="Espace ${label}">${label}</button>`
+                  `<button type="button" class="role-btn ${key} ${session.role === key ? "active" : ""}" data-role="${key}" title="Espace ${label}" aria-pressed="${session.role === key}">${label}</button>`
               )
               .join("")}
           </div>
-          <span class="role-tag ${session.role}">${ROLE_LABEL[session.role]}</span>
           <div class="user-chip"><span class="avatar">${initials}</span><span class="user-name">${session.name}</span></div>
           <button class="btn btn-ghost btn-sm" id="logout-btn">Quitter</button>
         </div>

@@ -477,25 +477,6 @@ textarea {
   font-size: 14px;
 }
 
-.role-tag {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--green-soft);
-  color: var(--green-700);
-}
-.role-tag.collaborateur {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-.role-tag.manager {
-  background: #ede9fe;
-  color: #6d28d9;
-}
-
 /* Selecteur rapide Client / Collaborateur / Manager (demo) */
 .role-switch {
   display: flex;
@@ -543,25 +524,29 @@ textarea {
   .user-name {
     display: none;
   }
-  .role-tag {
+  .guide-label {
     display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .role-switch {
-    order: -1;
+  .appbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .appbar .right {
     width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .role-switch {
+    flex: 1;
     justify-content: stretch;
   }
   .role-switch .role-btn {
     flex: 1;
     text-align: center;
-  }
-  .appbar .right {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
   }
 }
 
@@ -1260,7 +1245,7 @@ canvas.store {
   will-change: opacity, transform;
 }
 .lp-bg-img.on {
-  opacity: 0.85;
+  opacity: 0.92;
   transform: scale(1);
   animation: lp-kenburns 26s ease-in-out infinite alternate;
 }
@@ -1273,8 +1258,8 @@ canvas.store {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(3, 9, 18, 0.5), rgba(3, 9, 18, 0.75)),
-    linear-gradient(180deg, rgba(3, 9, 18, 0.65), rgba(3, 9, 18, 0.35) 30%, rgba(3, 9, 18, 0.35) 70%, rgba(3, 9, 18, 0.7));
+    radial-gradient(ellipse 75% 55% at 50% 42%, rgba(3, 9, 18, 0.42), rgba(3, 9, 18, 0.72)),
+    linear-gradient(180deg, rgba(3, 9, 18, 0.55), rgba(3, 9, 18, 0.28) 28%, rgba(3, 9, 18, 0.28) 72%, rgba(3, 9, 18, 0.68));
 }
 
 .lp > *:not(.lp-bg) {
@@ -1495,17 +1480,18 @@ canvas.store {
 
 /* STATEMENTS */
 .lp-statements {
-  padding-top: 6vh;
-  padding-bottom: 6vh;
+  padding-top: 10vh;
+  padding-bottom: 10vh;
 }
 .lp-statement {
-  min-height: 78vh;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 28px;
   max-width: 1060px;
   margin: 0 auto;
+  padding: 24px 0;
 }
 .lp-stat-txt {
   display: flex;
@@ -1791,11 +1777,12 @@ canvas.store {
   text-align: left;
 }
 .lp-feature {
-  background: rgba(10, 22, 40, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 18, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
   padding: 24px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
   transition: transform 0.2s, border-color 0.2s, background 0.2s;
 }
 .lp-feature:hover {
@@ -1879,10 +1866,10 @@ canvas.store {
 }
 /* Cartes profils harmonisees avec le theme sombre de la landing */
 .lp .profile-card {
-  background: rgba(10, 22, 40, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 18, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
 }
 .lp .profile-card:hover {
   border-color: rgba(52, 211, 153, 0.5);
@@ -1968,6 +1955,7 @@ canvas.store {
   }
   .lp-title {
     white-space: normal;
+    font-size: clamp(36px, 14vw, 72px);
   }
   .lp-hero-profiles {
     gap: 8px;
@@ -1979,6 +1967,14 @@ canvas.store {
   }
   .lp-prof small {
     display: none;
+  }
+  .lp-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lp-nav .btn-sm {
+    padding: 7px 10px;
+    font-size: 12px;
   }
   .lp-circuit-stage {
     grid-template-columns: 1fr;

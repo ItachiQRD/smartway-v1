@@ -117,7 +117,7 @@ async function renderHeatmap(body, ctx) {
         <div class="legend">
           <span><i class="dot" style="background:#3b82f6"></i> Zone froide</span>
           <span><i class="dot" style="background:#0e9f6e"></i> Moderee</span>
-          <span><i class="dot" style="background:#f59e0b"></i> Chargee</span>
+          <span><i class="dot" style="background:#f59e0b"></i> Chaude</span>
           <span><i class="dot" style="background:#ef4444"></i> Congestion</span>
         </div>
       </div>
@@ -138,11 +138,15 @@ async function renderHeatmap(body, ctx) {
       </div>`;
     const sorted = [...d.zones].sort((a, b) => b.shoppers - a.shoppers);
     const max = Math.max(1, ...sorted.map((z) => z.shoppers));
-    zoneListEl.innerHTML = sorted.map((z) => `
-      <div class="row-item" style="border:none;padding:6px 0">
-        <div style="width:170px"><strong>${z.icon} ${escapeHtml(z.name)}</strong><div class="meta">${z.shoppers} client(s) · ${z.level}</div></div>
-        <div class="bar" style="flex:1;width:auto"><span style="width:${(z.shoppers / max) * 100}%;background:${z.congestion ? "#ef4444" : z.level === "chaude" ? "#f59e0b" : z.level === "moderee" ? "#0e9f6e" : "#3b82f6"}"></span></div>
-      </div>`).join("");
+    zoneListEl.innerHTML = sorted.map((z) => {
+      const label = z.congestion ? "congestion" : z.level;
+      const color = z.congestion ? "#ef4444" : z.level === "chaude" ? "#f59e0b" : z.level === "moderee" ? "#0e9f6e" : "#3b82f6";
+      return `
+      <div class="row-item" style="border:none;padding:8px 0">
+        <div style="width:170px"><strong>${z.icon} ${escapeHtml(z.name)}</strong><div class="meta">${z.shoppers} client(s) · ${label}</div></div>
+        <div class="bar" style="flex:1;width:auto"><span style="width:${(z.shoppers / max) * 100}%;background:${color}"></span></div>
+      </div>`;
+    }).join("");
   }
   await load();
   const timer = setInterval(load, 3000);
