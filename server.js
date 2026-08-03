@@ -1,12 +1,13 @@
 import express from "express";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 
 import { buildStore } from "./src/storeData.js";
 import { planRoute } from "./src/pathfinding.js";
 import { createSimulation } from "./src/simulation.js";
-import { initPersistence, schedulePersist, persistNow, resetMutableState } from "./src/persist.js";
+import { initPersistence, schedulePersist, persistNow, reseedPersistence } from "./src/persist.js";
 import {
   getImportTemplates,
   serializeLayout,
@@ -15,6 +16,7 @@ import {
   applyCatalogImport,
   loadStoreConfig,
   saveStoreConfig,
+  clearStoreConfig,
 } from "./src/import.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,7 +29,7 @@ app.use(express.static(path.join(__dirname, "public")));
 const store = buildStore();
 loadStoreConfig(store);
 initPersistence(store);
-const sim = createSimulation(store);
+let sim = createSimulation(store);
 const ROLES = ["client", "collaborateur", "manager"];
 const AUTH_SECRET = process.env.SMARTWAY_AUTH_SECRET || "smartway-demo-v1";
 const sseClients = new Set();
@@ -107,6 +109,19 @@ function publicProduct(p) {
   };
 }
 
+// --- Sante / version (monitoring, smoke tests, rapports de bug) ---
+const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8"));
+const startedAt = Date.now();
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    name: pkg.name,
+    version: pkg.version,
+    uptimeSec: Math.round((Date.now() - startedAt) / 1000),
+    env: process.env.VERCEL ? "vercel" : "local",
+  });
+});
+
 // --- Auth ---
 app.post("/api/login", (req, res) => {
   const { name, role } = req.body || {};
@@ -148,9 +163,13 @@ app.get("/api/events", (req, res) => {
   });
 });
 
-// Reinitialise l'etat mutable de la demo (utile avant une presentation).
+// Reinitialise completement la demo : catalogue et plan par defaut,
+// demandes / taches / stocks remis a zero, simulation relancee.
 app.post("/api/demo/reset", auth(), (_req, res) => {
-  resetMutableState(store);
+  clearStoreConfig();
+  Object.assign(store, buildStore());
+  sim = createSimulation(store);
+  reseedPersistence(store);
   broadcastEvent("reset");
   res.json({ ok: true });
 });

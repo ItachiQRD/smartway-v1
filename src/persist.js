@@ -73,3 +73,9 @@ export function resetMutableState(store) {
   applyMutable(store, seedSnapshot);
   persistNow(store);
 }
+
+// Recapture la graine apres reconstruction complete du magasin (reset demo).
+export function reseedPersistence(store) {
+  seedSnapshot = captureMutable(store);
+  persistNow(store);
+}

@@ -23,6 +23,8 @@ npm start
 
 Puis ouvrir http://localhost:3000 (développement : `npm run dev`).
 
+**Testeurs** : suivez le [guide de test](TESTING.md) (scénarios, outils intégrés, rapport de bug). Vérification rapide de l'API : `npm run smoke` (26 contrôles de bout en bout, `BASE_URL` pour cibler un déploiement).
+
 ## Scénario de démonstration (< 10 min)
 
 **Mode rapide — Présentation guidée (~90 s)** : bouton **« ▶ Présentation guidée »** sur la landing ou **« ▶ Présentation »** dans l'app. Enchaîne automatiquement Client → Collaborateur → Manager (liste, parcours, demande d'aide, traitement, heatmap).
@@ -81,7 +83,8 @@ public/
 | GET | `/api/manager/rayons` | manager | Performance des rayons |
 | GET | `/api/manager/heatmap` | manager | Zones chaudes/froides/congestion + reco |
 | GET | `/api/events?token=` | tous | Flux temps réel (SSE) |
-| POST | `/api/demo/reset` | tous | Réinitialise l'état mutable de la démo |
+| GET | `/api/health` | — | Santé, version, uptime |
+| POST | `/api/demo/reset` | tous | Réinitialise toute la démo (catalogue, plan, demandes, stocks) |
 
 ## Hors périmètre V1 (simulé visuellement)
 

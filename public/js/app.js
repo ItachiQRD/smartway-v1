@@ -194,6 +194,35 @@ async function enterApp(hash) {
       });
       sidebar.appendChild(navEl);
     }
+
+    // Pied de sidebar pour les testeurs : reset, feedback, version.
+    const foot = h(`
+      <div class="sidebar-foot">
+        <button class="side-action" id="reset-demo" title="Remet demandes, taches, stocks et panier a zero">↺ Reinitialiser la demo</button>
+        <a class="side-action" href="https://github.com/ItachiQRD/smartway-v1/issues/new" target="_blank" rel="noopener">🐞 Signaler un probleme</a>
+        <span class="side-version" id="app-version">SmartWay</span>
+      </div>
+    `);
+    foot.querySelector("#reset-demo").addEventListener("click", resetDemo);
+    sidebar.appendChild(foot);
+    api.health()
+      .then((hh) => {
+        const el = sidebar.querySelector("#app-version");
+        if (el) el.textContent = `SmartWay v${hh.version} · ${hh.env}`;
+      })
+      .catch(() => {});
+  }
+
+  async function resetDemo() {
+    if (!confirm("Reinitialiser la demo ? Demandes, taches, stocks et panier reviennent a l'etat initial.")) return;
+    try {
+      await api.demoReset();
+      clearClientState();
+      toast("Demo reinitialisee — donnees remises a zero");
+      await renderPage();
+    } catch (err) {
+      toast(err.message || "Reinitialisation impossible");
+    }
   }
 
   async function renderPage() {

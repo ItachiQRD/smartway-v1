@@ -580,6 +580,42 @@ textarea {
   top: 59px;
   height: calc(100vh - 59px);
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pied de sidebar : outils testeurs (reset, feedback, version) */
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side-action {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #9db1cc;
+  font-size: 12.5px;
+  font-family: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.side-action:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.side-version {
+  padding: 6px 10px 0;
+  font-size: 11px;
+  color: #64748b;
 }
 
 .sidebar .nav-item {

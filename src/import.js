@@ -263,6 +263,17 @@ export function loadStoreConfig(store) {
   }
 }
 
+// Supprime l'override importe : le magasin par defaut revient au prochain build.
+export function clearStoreConfig() {
+  try {
+    if (fs.existsSync(CONFIG_FILE)) fs.unlinkSync(CONFIG_FILE);
+    return true;
+  } catch (err) {
+    console.warn("[import] suppression config ignoree:", err.message);
+    return false;
+  }
+}
+
 export function saveStoreConfig(store) {
   try {
     const dir = path.dirname(CONFIG_FILE);

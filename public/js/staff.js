@@ -116,9 +116,16 @@ async function renderDemandes(body, ctx) {
     }));
   }
   await load();
-  const timer = setInterval(load, 5000);
+  // Ne pas re-rendre pendant que l'utilisateur tape un commentaire :
+  // le rafraichissement automatique effacerait sa saisie.
+  const safeLoad = () => {
+    const active = document.activeElement;
+    if (active && body.contains(active) && active.tagName === "INPUT" && active.value) return;
+    load();
+  };
+  const timer = setInterval(safeLoad, 5000);
   const unsub = api.subscribeEvents((ev) => {
-    if (ev.type === "state" || ev.type === "reset") load();
+    if (ev.type === "state" || ev.type === "reset") safeLoad();
   });
   return () => {
     clearInterval(timer);
