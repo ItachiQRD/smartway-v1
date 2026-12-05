@@ -323,10 +323,21 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
       hero.style.setProperty("--hp", hp);
     }
 
-    // Circuit : trace du parcours selon la progression dans la scene.
-    const cRect = circuit.getBoundingClientRect();
-    const cTop = scrollY + cRect.top;
-    const p = clamp((scrollY - cTop) / (circuit.offsetHeight - vh || 1));
+    // Circuit : trace pilote par la lecture auto (cf. renderCircuit).
+    if (circuitP !== lastRenderedCircuitP) renderCircuit(circuitP);
+  }
+
+  // --- Circuit : lecture automatique, comme une video qui se lance des que
+  // la section arrive a l'ecran (et se rejoue a chaque nouvelle visite). ---
+  const CIRCUIT_MS = 9500;
+  let circuitP = 0;
+  let lastRenderedCircuitP = -1;
+  let playing = false;
+  let rafId = 0;
+  let lastT = 0;
+
+  function renderCircuit(p) {
+    lastRenderedCircuitP = p;
     routeEl.style.strokeDashoffset = len * (1 - p);
     const pt = routeEl.getPointAtLength(len * p);
     shopper.setAttribute("cx", pt.x);
@@ -354,6 +365,54 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
     }
   }
 
+  function tickCircuit(t) {
+    if (!playing) return;
+    const dt = lastT ? t - lastT : 16;
+    lastT = t;
+    circuitP = clamp(circuitP + dt / CIRCUIT_MS);
+    renderCircuit(circuitP);
+    if (circuitP >= 1) {
+      playing = false;
+      rafId = 0;
+      return;
+    }
+    rafId = requestAnimationFrame(tickCircuit);
+  }
+
+  function startCircuit() {
+    if (playing || circuitP >= 1) return;
+    if (reduce) {
+      circuitP = 1;
+      renderCircuit(circuitP);
+      return;
+    }
+    playing = true;
+    lastT = 0;
+    rafId = requestAnimationFrame(tickCircuit);
+  }
+
+  // Sortie de section : on repositionne au debut pour rejouer au retour.
+  function resetCircuit() {
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    circuitP = 0;
+    renderCircuit(0);
+  }
+
+  renderCircuit(0);
+  // Bande centrale de 30 % de la fenetre : la lecture demarre des que la
+  // section occupe le milieu de l'ecran, independemment de la vitesse de scroll.
+  const circuitIO = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) startCircuit();
+        else if (circuitP > 0) resetCircuit();
+      }),
+    { threshold: 0, rootMargin: "-35% 0px -35% 0px" }
+  );
+  circuitIO.observe(circuit);
+
   function onScroll() {
     if (!ticking) {
       ticking = true;
@@ -369,5 +428,9 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onScroll);
     io.disconnect();
+    circuitIO.disconnect();
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
   };
 }
