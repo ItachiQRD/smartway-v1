@@ -186,6 +186,8 @@ export function navigationInfo(route, settled) {
   const path = route?.path || [];
   const stops = route?.stops || [];
   if (path.length < 2) return null;
+  // Echelle reelle transmise par le serveur (1 case = cellMeters metres).
+  const mpc = Number(route?.cellMeters) > 0 ? Number(route.cellMeters) : METERS_PER_CELL;
   const done = stops.filter((s) => settled?.has(s.id));
   let currentIdx = 0;
   done.forEach((s) => {
@@ -197,7 +199,10 @@ export function navigationInfo(route, settled) {
   const stopIdx = nextStop ? pathIndex(path, nextStop.access) : -1;
   const targetIdx = stopIdx > currentIdx ? stopIdx : path.length - 1;
   const cells = Math.max(0, targetIdx - currentIdx);
-  const meters = Math.round(cells * METERS_PER_CELL);
+  const meters = Math.round(cells * mpc);
+  const totalCells = Math.max(0, path.length - 1);
+  const totalMeters = Math.round(totalCells * mpc);
+  const walkedMeters = Math.max(0, Math.round(currentIdx * mpc));
 
   const a = path[currentIdx];
   const b = path[currentIdx + 1];
@@ -218,7 +223,8 @@ export function navigationInfo(route, settled) {
       : turn;
 
   return {
-    currentIdx, targetIdx, cells, meters, heading, turn, instruction,
+    currentIdx, targetIdx, cells, meters, totalCells, totalMeters, walkedMeters,
+    cellMeters: mpc, heading, turn, instruction,
     nextStop, current: { ...a },
     remaining: stops.filter((s) => !settled?.has(s.id)).length,
   };

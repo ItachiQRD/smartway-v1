@@ -71,7 +71,7 @@ export function serializeLayout(store) {
       brand: store.meta?.brand,
       width: store.width,
       height: store.height,
-      cellMeters: CELL_METERS,
+      cellMeters: Number(store.cellMeters) > 0 ? Number(store.cellMeters) : CELL_METERS,
     },
     entrance: store.entrance,
     grid: store.grid,
@@ -120,6 +120,13 @@ export function serializeCatalog(store) {
   };
 }
 
+// Echelle reelle du plan : 0,4 a 6 m par case (borne de securite).
+function readCellMeters(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.min(6, Math.max(0.4, Math.round(n * 1000) / 1000));
+}
+
 export function applyLayoutImport(store, payload) {
   const { meta, grid, entrance, rayons, checkouts } = payload || {};
   if (!Array.isArray(grid) || !grid.length || !Array.isArray(grid[0])) {
@@ -140,6 +147,8 @@ export function applyLayoutImport(store, payload) {
   store.entrance = { x: Number(entrance.x), y: Number(entrance.y) };
   if (meta?.name) store.meta = { ...store.meta, name: meta.name };
   if (meta?.brand) store.meta = { ...store.meta, brand: meta.brand };
+  const cellMeters = readCellMeters(meta?.cellMeters ?? payload?.cellMeters);
+  if (cellMeters != null) store.cellMeters = cellMeters;
 
   if (Array.isArray(rayons) && rayons.length) {
     store.rayons = rayons.map((r, i) => ({
@@ -166,7 +175,13 @@ export function applyLayoutImport(store, payload) {
     }));
   }
 
-  return { width: store.width, height: store.height, rayons: store.rayons.length, checkouts: store.checkouts.length };
+  return {
+    width: store.width,
+    height: store.height,
+    cellMeters: Number(store.cellMeters) > 0 ? Number(store.cellMeters) : CELL_METERS,
+    rayons: store.rayons.length,
+    checkouts: store.checkouts.length,
+  };
 }
 
 function mapImportProduct(store, item, id) {

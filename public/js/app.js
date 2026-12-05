@@ -220,6 +220,31 @@ async function enterApp(hash) {
     btn.addEventListener("click", () => switchRole(btn.dataset.role))
   );
 
+  // Bandeau adaptatif : sur petit ecran le compte (avatar + quitter) rejoint la
+  // premiere ligne, pour que le selecteur d'espace dispose de toute la largeur
+  // de la deuxieme - sinon "Collaborateur" deborde de son bouton.
+  const mqMobileBar = window.matchMedia("(max-width: 640px)");
+  const ROLE_LABEL_SHORT = { client: "Client", collaborateur: "Collab.", manager: "Manager" };
+
+  function syncAppbarLayout() {
+    const bar = shell.querySelector(".appbar");
+    const left = bar?.querySelector(".left");
+    const right = bar?.querySelector(".right");
+    const chip = bar?.querySelector(".user-chip");
+    const out = bar?.querySelector("#logout-btn");
+    if (!left || !right || !chip || !out) return;
+    const compact = mqMobileBar.matches;
+    if (compact && chip.parentElement !== left) left.append(chip, out);
+    if (!compact && chip.parentElement !== right) right.append(chip, out);
+    bar.querySelectorAll("#role-switch [data-role]").forEach((btn) => {
+      const full = ROLE_LABEL[btn.dataset.role];
+      const label = compact ? ROLE_LABEL_SHORT[btn.dataset.role] || full : full;
+      if (label && btn.textContent !== label) btn.textContent = label;
+    });
+  }
+  syncAppbarLayout();
+  mqMobileBar.addEventListener?.("change", syncAppbarLayout);
+
   const ctx = {
     session,
     bootstrap: state.bootstrap,

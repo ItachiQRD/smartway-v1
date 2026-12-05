@@ -3,7 +3,12 @@
 // reconstruction de chemin, puis une heuristique "plus proche voisin"
 // pour ordonner les arrets de la liste de courses.
 
-import { SECONDS_PER_CELL, PICKUP_SECONDS, SECONDS_PER_ITEM_SCAN } from "./storeData.js";
+import {
+  PICKUP_SECONDS,
+  SECONDS_PER_ITEM_SCAN,
+  CELL_METERS,
+  WALK_SPEED_MPS,
+} from "./storeData.js";
 
 const DIRS = [
   [0, 1],
@@ -66,6 +71,11 @@ function reconstruct(prev, start, goal) {
 export function planRoute(store, productIds) {
   const { grid, entrance, products, checkouts } = store;
 
+  // Echelle reelle du magasin : la distance affichee est celle du chemin
+  // reellement trace (1 case parcourue = cellMeters metres).
+  const cellMeters = Number(store.cellMeters) > 0 ? Number(store.cellMeters) : CELL_METERS;
+  const secondsPerCell = cellMeters / WALK_SPEED_MPS;
+
   const selected = productIds
     .map((id) => products.find((p) => p.id === id))
     .filter(Boolean);
@@ -115,7 +125,7 @@ export function planRoute(store, productIds) {
     .map((c) => {
       const eligible = true; // toutes les caisses sont eligibles (Scan&Go inclus)
       const distCells = distBetween(lastCell, c.access);
-      const walkSec = distCells * SECONDS_PER_CELL;
+      const walkSec = distCells * secondsPerCell;
       // File d'attente : on suppose ~12 articles par client devant.
       const queueSec = c.queueLength * 12 * c.secPerItem;
       const scanSec = itemCount * c.secPerItem;
@@ -154,7 +164,7 @@ export function planRoute(store, productIds) {
     fullPath.push(...seg);
   }
 
-  const walkSeconds = walkCells * SECONDS_PER_CELL;
+  const walkSeconds = walkCells * secondsPerCell;
   const pickupSeconds = itemCount * PICKUP_SECONDS;
   const checkoutSeconds = recommended ? recommended.estimatedWaitSec : 0;
   const totalSeconds = walkSeconds + pickupSeconds + checkoutSeconds;
@@ -173,13 +183,16 @@ export function planRoute(store, productIds) {
       inStock: p.stock > 0,
     })),
     path: fullPath,
-    distanceMeters: Math.round(walkCells * 1.3),
+    cellMeters,
+    totalCells: walkCells,
+    distanceMeters: Math.round(walkCells * cellMeters),
     estimate: {
       walkSeconds: Math.round(walkSeconds),
       pickupSeconds: Math.round(pickupSeconds),
       checkoutSeconds: Math.round(checkoutSeconds),
       totalSeconds: Math.round(totalSeconds),
       totalMinutes: Math.round(totalSeconds / 60),
+      walkMeters: Math.round(walkCells * cellMeters),
     },
     checkouts: checkoutEval.sort((a, b) => a.estimatedWaitSec - b.estimatedWaitSec),
     recommendedCheckout: recommended

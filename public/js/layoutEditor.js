@@ -79,7 +79,7 @@ function normalizeLayout(raw) {
     meta: {
       name: raw?.meta?.name || "Mon magasin",
       brand: raw?.meta?.brand || "SmartWay",
-      cellMeters: 1.3,
+      cellMeters: Number(raw?.meta?.cellMeters) > 0 ? Number(raw.meta.cellMeters) : 1.3,
     },
     grid,
     entrance: raw?.entrance ? { x: Number(raw.entrance.x), y: Number(raw.entrance.y) } : null,
@@ -108,7 +108,7 @@ function serialize(draft) {
       brand: draft.meta.brand,
       width: draft.grid[0].length,
       height: draft.grid.length,
-      cellMeters: 1.3,
+      cellMeters: Number(draft.meta.cellMeters) > 0 ? Number(draft.meta.cellMeters) : 1.3,
     },
     entrance: draft.entrance,
     grid: draft.grid.map((row) => [...row]),
@@ -278,7 +278,12 @@ export async function renderLayoutEditor(body, ctx) {
               <button class="btn btn-ghost btn-sm" id="le-preset">Plan type</button>
               <button class="btn btn-ghost btn-sm" id="le-new">Grille vide</button>
             </div>
-            <p class="le-note">1 case = 1,3 mètre. Les distances et temps estimés en découlent.</p>
+            <label>Échelle réelle</label>
+            <div class="le-scale">
+              <input type="number" id="le-cellm" min="0.4" max="6" step="0.1" value="${Number(draft.meta.cellMeters) > 0 ? Number(draft.meta.cellMeters) : 1.3}" aria-label="Longueur réelle d'une case en mètres" />
+              <span>mètres / case</span>
+            </div>
+            <p class="le-note" id="le-scale-note">-</p>
           </div>
         </div>
       </div>
@@ -505,9 +510,23 @@ export async function renderLayoutEditor(body, ctx) {
       </div>`).join("") || `<p class="empty">Aucune caisse.</p>`;
   }
 
+  // Echelle reelle : indique les dimensions physiques que le plan represente,
+  // afin que les distances du parcours soient celles du magasin veritable.
+  function renderScale() {
+    const input = body.querySelector("#le-cellm");
+    const note = body.querySelector("#le-scale-note");
+    if (!input || !note) return;
+    const cm = Number(draft.meta.cellMeters) > 0 ? Number(draft.meta.cellMeters) : 1.3;
+    if (document.activeElement !== input) input.value = cm;
+    const wM = draft.grid[0].length * cm;
+    const hM = draft.grid.length * cm;
+    note.textContent = `Plan réel ≈ ${wM.toFixed(1)} × ${hM.toFixed(1)} m — ${Math.round(wM * hM)} m². Les distances et temps du parcours en découlent.`;
+  }
+
   function renderAll() {
     renderPanels();
     renderValidation();
+    renderScale();
     draw();
   }
 
@@ -731,6 +750,14 @@ export async function renderLayoutEditor(body, ctx) {
   // --- Métadonnées / taille ---
   body.querySelector("#le-name").addEventListener("input", (e) => { draft.meta.name = e.target.value; saveDraft(); });
   body.querySelector("#le-brand").addEventListener("input", (e) => { draft.meta.brand = e.target.value; saveDraft(); });
+  body.querySelector("#le-cellm").addEventListener("input", (e) => {
+    const n = Number(e.target.value);
+    if (Number.isFinite(n) && n >= 0.4 && n <= 6) {
+      draft.meta.cellMeters = Math.round(n * 1000) / 1000;
+      saveDraft();
+    }
+    renderScale();
+  });
   body.querySelector("#le-resize").addEventListener("click", () => {
     const w = Math.min(60, Math.max(6, Number(body.querySelector("#le-width").value) || 24));
     const h = Math.min(40, Math.max(6, Number(body.querySelector("#le-height").value) || 18));
@@ -789,7 +816,7 @@ export async function renderLayoutEditor(body, ctx) {
       marker: { x, y: h - 2 }, access: { x, y: h - 3 }, open: true,
     }));
     draft = normalizeLayout({
-      meta: { name: draft.meta.name, brand: draft.meta.brand },
+      meta: { name: draft.meta.name, brand: draft.meta.brand, cellMeters: draft.meta.cellMeters },
       grid, entrance: { x: 1, y: h - 1 }, rayons, checkouts,
     });
     selectedRayonId = 0;
@@ -806,7 +833,7 @@ export async function renderLayoutEditor(body, ctx) {
   body.querySelector("#le-new").addEventListener("click", () => {
     if (!confirm("Créer un plan vide ? Le dessin actuel sera remplacé dans l'éditeur.")) return;
     draft = normalizeLayout({
-      meta: { name: draft.meta.name, brand: draft.meta.brand },
+      meta: { name: draft.meta.name, brand: draft.meta.brand, cellMeters: draft.meta.cellMeters },
       grid: emptyGrid(draft.grid[0].length, draft.grid.length),
       entrance: { x: 1, y: draft.grid.length - 1 },
       rayons: draft.rayons.map(({ color, ...r }) => r),

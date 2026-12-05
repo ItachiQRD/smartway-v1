@@ -193,6 +193,7 @@ app.get("/api/bootstrap", auth(), (req, res) => {
     grid: store.grid,
     width: store.width,
     height: store.height,
+    cellMeters: Number(store.cellMeters) > 0 ? Number(store.cellMeters) : undefined,
     checkouts: store.checkouts.map((c) => ({ id: c.id, name: c.name, type: c.type, marker: c.marker, open: c.open })),
     clients: store.clients,
     collaborators: store.collaborators.map((c) => ({ id: c.id, name: c.name, online: c.online })),

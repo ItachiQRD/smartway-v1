@@ -95,6 +95,12 @@ Paiement réel, connexion réelle caisses/stocks, géolocalisation indoor, IA av
 
 L'espace Manager inclut un **Éditeur de plan** : le plan est dessiné comme une vraie vue de magasin (blocs d'étagères contigus colorés et nommés, allées étiquetées A–H, zone caisses, porte d'entrée, murs). Outils : **Sélectionner** (cliquer une étagère pour choisir son rayon), **Allée / Étagère / Effacer** (glisser pour dessiner un rectangle), **Caisse**, **Entrée**. Bouton **Plan type** pour générer un supermarché complet en un clic, redimensionnement, nommage des rayons/caisses, import/export JSON, brouillon automatique et **Appliquer au magasin** (positions produits recalculées automatiquement).
 
+### Échelle réelle du magasin
+
+Le champ **Échelle réelle** (« mètres / case ») fixe la taille physique d'une case de la grille (`meta.cellMeters`, 0,4 à 6 m, défaut 1,3 m). L'éditeur affiche en direct les dimensions réelles du plan (`≈ 31,2 × 23,4 m — 730 m²`).
+
+Cette valeur est la **source unique de vérité des distances** : elle est stockée avec le plan (`GET/POST /api/admin/import/layout`), exposée par `/api/bootstrap`, transportée par chaque parcours (`route.cellMeters`, `route.totalCells`) puis utilisée côté client par `navigationInfo()`. Ainsi `distanceMeters`, `estimate.walkMeters`, les minutes de marche et les compteurs de la navigation GPS (`13 m · circuit 65 m`) sont toujours calculés sur le chemin réellement tracé : `cellules parcourues × cellMeters`.
+
 ## Import magasin (catalogue + plan)
 
 Une enseigne peut alimenter SmartWay via **API JSON** (role **Manager** requis).

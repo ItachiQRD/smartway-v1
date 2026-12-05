@@ -287,6 +287,10 @@ export function buildStore() {
     grid,
     width: GRID_WIDTH,
     height: GRID_HEIGHT,
+    // Echelle reelle : un carreau de la grille vaut ce many metres.
+    // Modifiable via l'editeur de plan (meta.cellMeters) pour reproduire
+    // exactement les distances du magasin physique.
+    cellMeters: CELL_METERS,
     entrance,
     rayons,
     products,

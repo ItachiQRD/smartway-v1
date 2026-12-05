@@ -507,7 +507,7 @@ async function renderParcours(body, ctx) {
           <button class="nav-close" id="nav-close" aria-label="Fermer la navigation">×</button>
           <div class="nav-header-titles">
             <span class="nav-header-kicker">Navigation SmartWay · Paris Centre</span>
-            <b>${doneCount}/${route.stops.length} arrêts · ${info?.meters ?? 0} m restants</b>
+            <b>${doneCount}/${route.stops.length} arrêts · ${info?.meters ?? 0} m${info?.totalMeters ? ` · circuit ${info.totalMeters} m` : ""}</b>
           </div>
           <span class="nav-live"><i></i> En direct</span>
         </header>

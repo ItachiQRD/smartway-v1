@@ -2526,6 +2526,9 @@ body.guide-running .content { padding-bottom: 8px; }
 .le-remove:hover { background: var(--red-soft); border-color: var(--red); }
 .le-meta-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .le-note { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.le-scale { display: flex; align-items: center; gap: 9px; margin-top: 6px; }
+.le-scale input { width: 96px; margin: 0; text-align: center; }
+.le-scale span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .le-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 .le-actions .spacer { flex: 1 1 auto; }
 .le-file { position: relative; overflow: hidden; }
@@ -2858,8 +2861,9 @@ body.guide-running .content { padding-bottom: 8px; }
   .appbar { flex-wrap: wrap; gap: 8px; padding: 9px 14px; }
   .appbar .left { min-width: 0; }
   .appbar .right { gap: 8px; }
-  .role-switch { flex: 1; justify-content: stretch; }
-  .role-switch .role-btn { flex: 1; text-align: center; }
+  .role-switch { flex: 1; justify-content: stretch; min-width: 0; }
+  /* Le bouton garde sa largeur naturelle : le libelle ne peut pas etre coupe. */
+  .role-switch .role-btn { flex: 1 1 auto; text-align: center; }
   .menu-btn { display: grid; }
   .sidebar {
     position: fixed;
@@ -2956,8 +2960,10 @@ body.guide-running .content { padding-bottom: 8px; }
   .appbar { padding: 8px 12px; }
   .appbar .left { width: 100%; }
   .appbar .right { width: 100%; justify-content: space-between; gap: 6px; }
-  .role-switch { min-width: 0; }
+  .role-switch { min-width: 0; flex: 1 1 auto; }
   .role-btn { padding: 6px 5px; font-size: 10px; }
+  /* syncAppbarLayout() place le compte en fin de 1re ligne. */
+  .appbar .left .user-chip { margin-left: auto; }
   .logo { font-size: 18px; }
   .logo-mark { width: 34px; height: 34px; }
   .lp-trust { gap: 14px; }
@@ -2968,6 +2974,13 @@ body.guide-running .content { padding-bottom: 8px; }
   .lp-prof-ico { width: 36px; height: 36px; }
   .guide-launch { padding: 7px 10px; }
   .guide-dock { bottom: 12px; right: 12px; left: 12px; width: auto; }
+}
+
+@media (max-width: 400px) {
+  /* Sous ~400 px, on libere la place du selecteur d'espace : ces deux
+     entrees restent accessibles (barre du bas / page Aide). */
+  .guide-launch,
+  #help-btn { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
