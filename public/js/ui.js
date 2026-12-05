@@ -43,3 +43,20 @@ export function escapeHtml(str) {
 export function statusClass(status) {
   return status === "En cours" ? "encours" : status.replace(/\s+/g, "");
 }
+
+export function statusLabel(status) {
+  const map = {
+    Envoyee: "Envoyée",
+    Acceptee: "Acceptée",
+    Cloturee: "Clôturée",
+    ouverte: "Ouverte",
+    terminee: "Terminée",
+  };
+  return map[status] || status;
+}
+
+export function qtyLabel(n) {
+  const count = Number(n) || 0;
+  if (count === 0) return "Aucun article";
+  return count === 1 ? "1 article" : `${count} articles`;
+}

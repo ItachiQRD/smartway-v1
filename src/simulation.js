@@ -216,11 +216,11 @@ export function createSimulation(store) {
     const hot = z.filter((x) => x.level === "chaude").map((x) => x.name);
     const cold = z.filter((x) => x.level === "froide").map((x) => x.name);
     const congested = z.filter((x) => x.congestion).map((x) => x.name);
-    let reco = "Flux equilibres dans le magasin.";
+    let reco = "Flux équilibrés dans le magasin.";
     if (congested.length) {
-      reco = `Zone(s) congestionnee(s) : ${congested.join(", ")}. Ouvrir une caisse supplementaire et fluidifier l'allee.`;
+      reco = `Zone(s) congestionnée(s) : ${congested.join(", ")}. Ouvrir une caisse supplémentaire et fluidifier l'allée.`;
     } else if (cold.length) {
-      reco = `Zone(s) peu frequentee(s) : ${cold.join(", ")}. Mettre en avant des promotions pour attirer le flux.`;
+      reco = `Zone(s) peu fréquentée(s) : ${cold.join(", ")}. Mettre en avant des promotions pour attirer le flux.`;
     }
     return { zones: z, hot, cold, congested, recommendation: reco };
   }
@@ -238,12 +238,12 @@ export function createSimulation(store) {
     }
     for (const c of store.checkouts) {
       if (c.open && c.queueLength >= (c.type === "scango" ? 3 : 6)) {
-        alerts.push({ id: id++, type: "caisse", priority: "haute", title: `Caisse saturee : ${c.name}`, detail: `${c.queueLength} clients en file` });
+        alerts.push({ id: id++, type: "caisse", priority: "haute", title: `Caisse saturée : ${c.name}`, detail: `${c.queueLength} clients en file` });
       }
     }
     for (const z of zones()) {
       if (z.congestion) {
-        alerts.push({ id: id++, type: "congestion", priority: "moyenne", title: `Rayon congestionne : ${z.name}`, detail: `${z.shoppers} clients · ${z.aisle}`, rayonId: z.id });
+        alerts.push({ id: id++, type: "congestion", priority: "moyenne", title: `Rayon congestionné : ${z.name}`, detail: `${z.shoppers} clients · ${z.aisle}`, rayonId: z.id });
       }
     }
     // Forte demande client par rayon.

@@ -8,13 +8,13 @@ import { state, addToCart, setRoute, markRouteProgress } from "./state.js";
 const DEMO_PRODUCT_IDS = [9, 5, 19, 11]; // Lait, Baguette, Penne, Yaourt
 
 const STEPS = [
-  { id: "intro", title: "Bienvenue", text: "SmartWay en 90 secondes : temps gagne cote client, efficacite collaborateur, pilotage manager." },
-  { id: "client-cart", title: "Liste prete", text: "Alex prepare sa liste avec des produits en promo. SmartWay estime budget et parcours." },
-  { id: "client-route", title: "Parcours optimise", text: "Le plan du magasin trace l'itineraire le plus court, arret par arret." },
-  { id: "client-help", title: "Demande d'aide", text: "Un produit introuvable ? Un collaborateur est alerte en temps reel." },
-  { id: "staff", title: "Espace collaborateur", text: "Sophie voit la demande, accepte et cloture l'intervention." },
-  { id: "manager", title: "Espace manager", text: "Lea pilote l'activite : frequentation, files caisse, heatmap des flux." },
-  { id: "done", title: "Demo terminee", text: "Explorez librement les 3 espaces via les boutons en haut." },
+  { id: "intro", title: "Bienvenue", text: "SmartWay en 90 secondes : temps gagné côté client, efficacité collaborateur, pilotage manager." },
+  { id: "client-cart", title: "Liste prête", text: "Alex prépare sa liste avec des produits en promo. SmartWay estime budget et parcours." },
+  { id: "client-route", title: "Parcours optimisé", text: "Le plan du magasin trace l'itinéraire le plus court, arrêt par arrêt." },
+  { id: "client-help", title: "Demande d'aide", text: "Un produit introuvable ? Un collaborateur est alerté en temps réel." },
+  { id: "staff", title: "Espace collaborateur", text: "Sophie voit la demande, accepte et clôture l'intervention." },
+  { id: "manager", title: "Espace manager", text: "Léa pilote l'activité : fréquentation, files caisse, heatmap des flux." },
+  { id: "done", title: "Démo terminée", text: "Explorez librement les 3 espaces via les boutons en haut." },
 ];
 
 export function createGuidedDemo(callbacks) {

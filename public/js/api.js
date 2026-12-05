@@ -74,6 +74,14 @@ export const api = {
   managerRayons: () => request("GET", "/api/manager/rayons"),
   managerHeatmap: () => request("GET", "/api/manager/heatmap"),
   managerAlerts: () => request("GET", "/api/manager/alerts"),
+
+  // Administration du plan / catalogue (role manager).
+  adminTemplates: () => request("GET", "/api/admin/import/templates"),
+  exportLayout: () => request("GET", "/api/admin/export/layout"),
+  importLayout: (layout) => request("POST", "/api/admin/import/layout", layout),
+  exportProducts: () => request("GET", "/api/admin/export/products"),
+  importProducts: (payload) => request("POST", "/api/admin/import/products", payload),
+
   demoReset: () => request("POST", "/api/demo/reset"),
   health: () => request("GET", "/api/health"),
 

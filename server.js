@@ -23,6 +23,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+function fold(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae");
+}
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -194,11 +204,11 @@ app.get("/api/bootstrap", auth(), (req, res) => {
 
 // --- Produits ---
 app.get("/api/products", auth(), (req, res) => {
-  const q = (req.query.q || "").toString().trim().toLowerCase();
+  const q = fold((req.query.q || "").toString());
   const rayon = req.query.rayon != null ? Number(req.query.rayon) : null;
   let items = store.products;
   if (rayon != null && !Number.isNaN(rayon)) items = items.filter((p) => p.rayonId === rayon);
-  if (q) items = items.filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.rayon.toLowerCase().includes(q));
+  if (q) items = items.filter((p) => fold(p.name).includes(q) || fold(p.brand).includes(q) || fold(p.rayon).includes(q));
   res.json(items.map(publicProduct));
 });
 

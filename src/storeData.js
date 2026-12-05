@@ -24,14 +24,14 @@ const BOTTOM_ROWS = [10, 12];
 
 // 8 rayons (2 par bloc : haut puis bas).
 const RAYONS = [
-  { id: 0, rack: 0, half: "top", name: "Fruits & Legumes", icon: "🥕" },
+  { id: 0, rack: 0, half: "top", name: "Fruits & Légumes", icon: "🥕" },
   { id: 1, rack: 0, half: "bottom", name: "Boulangerie", icon: "🥖" },
-  { id: 2, rack: 1, half: "top", name: "Cremerie & Frais", icon: "🧀" },
+  { id: 2, rack: 1, half: "top", name: "Crémerie & Frais", icon: "🧀" },
   { id: 3, rack: 1, half: "bottom", name: "Boucherie & Traiteur", icon: "🍗" },
-  { id: 4, rack: 2, half: "top", name: "Epicerie salee", icon: "🍝" },
-  { id: 5, rack: 2, half: "bottom", name: "Epicerie sucree", icon: "🍫" },
+  { id: 4, rack: 2, half: "top", name: "Épicerie salée", icon: "🍝" },
+  { id: 5, rack: 2, half: "bottom", name: "Épicerie sucrée", icon: "🍫" },
   { id: 6, rack: 3, half: "top", name: "Boissons", icon: "🥤" },
-  { id: 7, rack: 3, half: "bottom", name: "Hygiene & Entretien", icon: "🧴" },
+  { id: 7, rack: 3, half: "bottom", name: "Hygiène & Entretien", icon: "🧴" },
 ];
 
 // 30 produits (marque, prix). rayonId reference RAYONS.
@@ -45,32 +45,32 @@ const PRODUCTS_DEF = [
   { name: "Baguette tradition", brand: "Maison", rayonId: 1, price: 1.1 },
   { name: "Pain de mie complet", brand: "Harry's", rayonId: 1, price: 1.95 },
   { name: "Croissants x6", brand: "Maison", rayonId: 1, price: 3.2 },
-  { name: "Brioche tranchee", brand: "Pasquier", rayonId: 1, price: 2.45 },
-  // Cremerie & Frais (2)
-  { name: "Lait demi-ecreme 1L", brand: "Lactel", rayonId: 2, price: 1.15 },
-  { name: "Beurre doux 250g", brand: "President", rayonId: 2, price: 2.35 },
+  { name: "Brioche tranchée", brand: "Pasquier", rayonId: 1, price: 2.45 },
+  // Crémerie & Frais (2)
+  { name: "Lait demi-écrémé 1L", brand: "Lactel", rayonId: 2, price: 1.15 },
+  { name: "Beurre doux 250g", brand: "Président", rayonId: 2, price: 2.35 },
   { name: "Yaourt nature x8", brand: "Danone", rayonId: 2, price: 2.8 },
   { name: "Oeufs plein air x12", brand: "Matines", rayonId: 2, price: 3.49 },
   // Boucherie & Traiteur (3)
   { name: "Filet de poulet", brand: "Le Gaulois", rayonId: 3, price: 6.9 },
   { name: "Jambon blanc x4", brand: "Herta", rayonId: 3, price: 3.15 },
-  { name: "Saumon fume", brand: "Labeyrie", rayonId: 3, price: 5.49 },
-  // Epicerie salee (4)
+  { name: "Saumon fumé", brand: "Labeyrie", rayonId: 3, price: 5.49 },
+  // Épicerie salée (4)
   { name: "Penne 500g", brand: "Barilla", rayonId: 4, price: 1.45 },
-  { name: "Riz Basmati 1kg", brand: "Taureau Aile", rayonId: 4, price: 3.2 },
+  { name: "Riz basmati 1kg", brand: "Taureau Ailé", rayonId: 4, price: 3.2 },
   { name: "Huile d'olive 75cl", brand: "Puget", rayonId: 4, price: 6.75 },
   { name: "Sauce tomate basilic", brand: "Panzani", rayonId: 4, price: 1.99 },
-  // Epicerie sucree (5)
+  // Épicerie sucrée (5)
   { name: "Chocolat noir 70%", brand: "Lindt", rayonId: 5, price: 2.1 },
-  { name: "Cafe moulu 250g", brand: "Carte Noire", rayonId: 5, price: 3.6 },
-  { name: "Cereales miel", brand: "Kellogg's", rayonId: 5, price: 3.25 },
+  { name: "Café moulu 250g", brand: "Carte Noire", rayonId: 5, price: 3.6 },
+  { name: "Céréales miel", brand: "Kellogg's", rayonId: 5, price: 3.25 },
   { name: "Confiture fraise", brand: "Bonne Maman", rayonId: 5, price: 2.9 },
   // Boissons (6)
-  { name: "Eau minerale 6x1.5L", brand: "Evian", rayonId: 6, price: 3.9 },
+  { name: "Eau minérale 6x1,5L", brand: "Evian", rayonId: 6, price: 3.9 },
   { name: "Jus d'orange 1L", brand: "Tropicana", rayonId: 6, price: 2.65 },
   { name: "Soda cola 1.5L", brand: "Coca-Cola", rayonId: 6, price: 1.85 },
-  { name: "Capsules cafe x10", brand: "Nespresso", rayonId: 6, price: 4.3 },
-  // Hygiene & Entretien (7)
+  { name: "Capsules café x10", brand: "Nespresso", rayonId: 6, price: 4.3 },
+  // Hygiène & Entretien (7)
   { name: "Shampoing 250ml", brand: "Dove", rayonId: 7, price: 2.95 },
   { name: "Dentifrice", brand: "Signal", rayonId: 7, price: 1.75 },
   { name: "Lessive liquide", brand: "Ariel", rayonId: 7, price: 7.5 },
@@ -80,30 +80,30 @@ const PRODUCTS_DEF = [
 const PROMOS_DEF = [
   { name: "Bananes", percent: 20, label: "-20% cette semaine" },
   { name: "Croissants x6", percent: 15, label: "Offre boulangerie -15%" },
-  { name: "Yaourt nature x8", percent: 10, label: "-10% fidelite" },
+  { name: "Yaourt nature x8", percent: 10, label: "-10% fidélité" },
   { name: "Penne 500g", percent: 25, label: "Lot -25%" },
   { name: "Soda cola 1.5L", percent: 30, label: "Promo -30%" },
 ];
 
 // Stocks initiaux particuliers (sinon calcule). 0 = rupture.
 const STOCK_OVERRIDES = {
-  "Saumon fume": 0,
+  "Saumon fumé": 0,
   "Oeufs plein air x12": 0,
   "Soda cola 1.5L": 0,
   "Lessive liquide": 0,
   "Croissants x6": 0,
   "Bananes": 6,
   "Beurre doux 250g": 5,
-  "Cafe moulu 250g": 4,
-  "Eau minerale 6x1.5L": 7,
+  "Café moulu 250g": 4,
+  "Eau minérale 6x1,5L": 7,
 };
 
 const COLLABORATORS = [
   { id: 1, name: "Sophie", rayonId: 0, online: true },
   { id: 2, name: "Karim", rayonId: 2, online: true },
-  { id: 3, name: "Elodie", rayonId: 4, online: true },
+  { id: 3, name: "Élodie", rayonId: 4, online: true },
   { id: 4, name: "Mathieu", rayonId: 6, online: false },
-  { id: 5, name: "Ines", rayonId: 7, online: true },
+  { id: 5, name: "Inès", rayonId: 7, online: true },
 ];
 
 const CLIENTS = [
@@ -112,7 +112,7 @@ const CLIENTS = [
   { id: 3, prenom: "Marc" },
   { id: 4, prenom: "Fatima" },
   { id: 5, prenom: "Lucas" },
-  { id: 6, prenom: "Chloe" },
+  { id: 6, prenom: "Chloé" },
   { id: 7, prenom: "Hugo" },
   { id: 8, prenom: "Nadia" },
   { id: 9, prenom: "Thomas" },
@@ -186,7 +186,7 @@ export function buildStore() {
       brand: def.brand,
       rayonId: def.rayonId,
       rayon: rayon.name,
-      aisle: `Allee ${rack.letter}`,
+      aisle: `Allée ${rack.letter}`,
       shelf: cell.shelf,
       access: cell.access,
       capacity,
@@ -226,7 +226,7 @@ export function buildStore() {
       code: `R${r.id}`,
       name: r.name,
       icon: r.icon,
-      aisle: `Allee ${rack.letter}`,
+      aisle: `Allée ${rack.letter}`,
       bounds: b,
     };
   });
@@ -254,11 +254,11 @@ export function buildStore() {
     };
   };
   const helpRequests = [
-    mkHelp(1, "Julie", "Saumon fume", "Urgente", "Envoyee", "Je ne trouve pas le saumon fume.", 3),
-    mkHelp(2, "Marc", "Huile d'olive 75cl", "Normale", "Acceptee", "Quelle etagere ?", 8),
+    mkHelp(1, "Julie", "Saumon fumé", "Urgente", "Envoyee", "Je ne trouve pas le saumon fumé.", 3),
+    mkHelp(2, "Marc", "Huile d'olive 75cl", "Normale", "Acceptee", "Quelle étagère ?", 8),
     mkHelp(3, "Fatima", "Oeufs plein air x12", "Urgente", "En cours", "Rayon vide ?", 12),
-    mkHelp(4, "Lucas", "Capsules cafe x10", "Faible", "Cloturee", "Trouve, merci !", 40),
-    mkHelp(5, "Chloe", "Lessive liquide", "Normale", "Envoyee", "Rupture en rayon.", 1),
+    mkHelp(4, "Lucas", "Capsules café x10", "Faible", "Cloturee", "Trouvé, merci !", 40),
+    mkHelp(5, "Chloé", "Lessive liquide", "Normale", "Envoyee", "Rupture en rayon.", 1),
   ];
 
   // Taches de reassort initiales.
@@ -277,9 +277,9 @@ export function buildStore() {
     };
   };
   const tasks = [
-    mkTask(1, "Saumon fume", "ouverte", "Karim"),
+    mkTask(1, "Saumon fumé", "ouverte", "Karim"),
     mkTask(2, "Croissants x6", "ouverte", "Sophie"),
-    mkTask(3, "Lessive liquide", "ouverte", "Ines"),
+    mkTask(3, "Lessive liquide", "ouverte", "Inès"),
   ];
 
   return {

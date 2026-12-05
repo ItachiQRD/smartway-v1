@@ -4,10 +4,12 @@
 import { api } from "./api.js";
 import { money, escapeHtml } from "./ui.js";
 import { drawHeatmap } from "./map.js";
+import { renderLayoutEditor } from "./layoutEditor.js";
 
 // ---------- DASHBOARD ----------
 async function renderDashboard(body, ctx) {
   body.innerHTML = `
+    <div class="sim-note">Données simulées · mise à jour en direct</div>
     <div class="page-actions">
       <span class="spacer"></span>
       <button class="btn btn-secondary btn-sm" data-go="rayons">🏷️ Rayons</button>
@@ -16,11 +18,11 @@ async function renderDashboard(body, ctx) {
     </div>
     <div class="grid cols-4" id="kpis" style="margin-bottom:18px"></div>
     <div class="grid cols-2" style="margin-bottom:18px">
-      <div class="card"><h3>Frequentation (clients en magasin)</h3><canvas class="chart" id="footfall"></canvas></div>
+      <div class="card"><h3>Fréquentation (clients en magasin)</h3><canvas class="chart" id="footfall"></canvas></div>
       <div class="card"><h3>Affluence par heure</h3><canvas class="chart" id="hourly"></canvas></div>
     </div>
     <div class="grid cols-2">
-      <div class="card"><h3>Chiffre d'affaires cumule</h3><canvas class="chart" id="sales"></canvas></div>
+      <div class="card"><h3>Chiffre d'affaires cumulé</h3><canvas class="chart" id="sales"></canvas></div>
       <div class="card"><h3>Caisses · files & cadence</h3><div id="checkouts"></div></div>
     </div>
     <div class="card" style="margin-top:18px"><h3>Suivi des demandes clients</h3><div id="help-track"></div></div>`;
@@ -42,7 +44,7 @@ async function renderDashboard(body, ctx) {
       const max = c.type === "scango" ? 4 : 9;
       const cells = Array.from({ length: max }, (_, i) => `<i style="width:12px;height:16px;border-radius:3px;background:${i < c.queueLength ? "#f59e0b" : "#e5eaf1"}"></i>`).join("");
       return `<div class="row-item" style="border:none;padding:8px 0">
-        <div style="width:120px"><strong>${escapeHtml(c.name)}</strong><div class="meta">${c.open ? c.throughputPerMin + " art./min" : "fermee"}</div></div>
+        <div style="width:120px"><strong>${escapeHtml(c.name)}</strong><div class="meta">${c.open ? c.throughputPerMin + " art./min" : "fermée"}</div></div>
         <div style="display:flex;gap:3px;flex:1">${cells}</div>
         <div style="width:70px;text-align:right" class="meta">~ ${c.estWaitMin} min</div>
       </div>`;
@@ -51,12 +53,12 @@ async function renderDashboard(body, ctx) {
     helpEl.innerHTML = `<div class="grid cols-4">
       <div class="kpi"><div class="k-label">Total demandes</div><div class="k-value">${a.helpTotal}</div></div>
       <div class="kpi"><div class="k-label">Ouvertes</div><div class="k-value" style="color:#b45309">${a.helpOpen}</div></div>
-      <div class="kpi"><div class="k-label">Cloturees</div><div class="k-value" style="color:var(--green-700)">${a.helpClosed}</div></div>
+      <div class="kpi"><div class="k-label">Clôturées</div><div class="k-value" style="color:var(--green-700)">${a.helpClosed}</div></div>
       <div class="kpi"><div class="k-label">Tps moyen traitement</div><div class="k-value">${a.avgTreatMin} <span style="font-size:14px">min</span></div></div>
     </div>`;
 
-    drawLine(body.querySelector("#footfall"), a.footfallSeries, "people", "#0e9f6e", true);
-    drawLine(body.querySelector("#sales"), a.salesSeries, "sales", "#3b82f6", false);
+    drawLine(body.querySelector("#footfall"), a.footfallSeries, "people", "#0e7a57", true);
+    drawLine(body.querySelector("#sales"), a.salesSeries, "sales", "#2f7fd0", false);
     drawBars(body.querySelector("#hourly"), a.hourlyFootfall, a.currentHour);
   }
   await load();
@@ -77,12 +79,12 @@ async function renderRayons(body, ctx) {
     const maxVisits = Math.max(1, ...d.rayons.map((r) => r.visits));
     body.innerHTML = `
       <div class="card" style="margin-bottom:18px">
-        <h3>Frequentation par rayon</h3>
+        <h3>Fréquentation par rayon</h3>
         <div class="list">
           ${[...d.rayons].sort((a, b) => b.visits - a.visits).map((r) => `
             <div class="row-item" style="border:none;padding:6px 0">
               <div style="width:200px"><strong>${r.icon} ${escapeHtml(r.name)}</strong><div class="meta">${escapeHtml(r.aisle)}</div></div>
-              <div class="bar" style="flex:1;width:auto"><span style="width:${(r.visits / maxVisits) * 100}%;background:linear-gradient(90deg,#0e9f6e,#14b8a6)"></span></div>
+              <div class="bar" style="flex:1;width:auto"><span style="width:${(r.visits / maxVisits) * 100}%;background:#2f6f4e"></span></div>
               <div style="width:80px;text-align:right" class="meta">${r.visits} visites</div>
             </div>`).join("")}
         </div>
@@ -93,8 +95,8 @@ async function renderRayons(body, ctx) {
         <div class="card"><h3>Rayons les + demandes</h3><div class="list">${d.mostHelp.map((r) => `<div class="row-item"><div class="grow"><div class="title">${r.icon} ${escapeHtml(r.name)}</div></div><span class="tag bas">${r.helpCount} demandes</span></div>`).join("")}</div></div>
       </div>
       <div class="grid cols-2" style="margin-top:18px">
-        <div class="card"><h3>Rayons les plus visites</h3><div class="list">${d.mostVisited.map((r, i) => `<div class="row-item"><span class="num" style="width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">${i + 1}</span><div class="grow"><div class="title">${r.icon} ${escapeHtml(r.name)}</div></div><span class="meta">${r.visits}</span></div>`).join("")}</div></div>
-        <div class="card"><h3>Rayons les moins visites</h3><div class="list">${d.leastVisited.map((r) => `<div class="row-item"><div class="grow"><div class="title">${r.icon} ${escapeHtml(r.name)}</div></div><span class="meta">${r.visits}</span></div>`).join("")}</div></div>
+        <div class="card"><h3>Rayons les plus visités</h3><div class="list">${d.mostVisited.map((r, i) => `<div class="row-item"><span class="num" style="width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">${i + 1}</span><div class="grow"><div class="title">${r.icon} ${escapeHtml(r.name)}</div></div><span class="meta">${r.visits}</span></div>`).join("")}</div></div>
+        <div class="card"><h3>Rayons les moins visités</h3><div class="list">${d.leastVisited.map((r) => `<div class="row-item"><div class="grow"><div class="title">${r.icon} ${escapeHtml(r.name)}</div></div><span class="meta">${r.visits}</span></div>`).join("")}</div></div>
       </div>`;
   }
   await load();
@@ -107,7 +109,7 @@ async function renderHeatmap(body, ctx) {
   body.innerHTML = `
     <div class="split grid">
       <div class="card">
-        <h3>Synthese des flux</h3>
+        <h3>Synthèse des flux</h3>
         <div id="reco"></div>
         <div class="list" id="zone-list" style="margin-top:12px"></div>
       </div>
@@ -115,10 +117,10 @@ async function renderHeatmap(body, ctx) {
         <h3>Carte d'affluence</h3>
         <div class="map-wrap"><canvas class="store" id="heat"></canvas></div>
         <div class="legend">
-          <span><i class="dot" style="background:#3b82f6"></i> Zone froide</span>
-          <span><i class="dot" style="background:#0e9f6e"></i> Moderee</span>
-          <span><i class="dot" style="background:#f59e0b"></i> Chaude</span>
-          <span><i class="dot" style="background:#ef4444"></i> Congestion</span>
+          <span><i class="dot" style="background:#2f7fd0"></i> Zone froide</span>
+          <span><i class="dot" style="background:#0e7a57"></i> Modérée</span>
+          <span><i class="dot" style="background:#d4891a"></i> Chaude</span>
+          <span><i class="dot" style="background:#d84b4b"></i> Congestion</span>
         </div>
       </div>
     </div>`;
@@ -139,8 +141,9 @@ async function renderHeatmap(body, ctx) {
     const sorted = [...d.zones].sort((a, b) => b.shoppers - a.shoppers);
     const max = Math.max(1, ...sorted.map((z) => z.shoppers));
     zoneListEl.innerHTML = sorted.map((z) => {
-      const label = z.congestion ? "congestion" : z.level;
-      const color = z.congestion ? "#ef4444" : z.level === "chaude" ? "#f59e0b" : z.level === "moderee" ? "#0e9f6e" : "#3b82f6";
+      const levelLabel = { chaude: "chaude", froide: "froide", moderee: "modérée" };
+      const label = z.congestion ? "congestion" : (levelLabel[z.level] || z.level);
+      const color = z.congestion ? "#b4453a" : z.level === "chaude" ? "#c4842a" : z.level === "moderee" ? "#2f6f4e" : "#8aa0a8";
       return `
       <div class="row-item" style="border:none;padding:8px 0">
         <div style="width:170px"><strong>${z.icon} ${escapeHtml(z.name)}</strong><div class="meta">${z.shoppers} client(s) · ${label}</div></div>
@@ -173,8 +176,8 @@ async function renderAlertes(body, ctx) {
       </div>
       <div class="grid cols-3" style="margin-bottom:16px">
         <div class="kpi"><div class="k-label">Total alertes</div><div class="k-value live">${alerts.length}</div></div>
-        <div class="kpi"><div class="k-label">Priorite haute</div><div class="k-value" style="color:#b91c1c">${counts.haute}</div></div>
-        <div class="kpi"><div class="k-label">Priorite moyenne</div><div class="k-value" style="color:#b45309">${counts.moyenne}</div></div>
+        <div class="kpi"><div class="k-label">Priorité haute</div><div class="k-value" style="color:#b91c1c">${counts.haute}</div></div>
+        <div class="kpi"><div class="k-label">Priorité moyenne</div><div class="k-value" style="color:#b45309">${counts.moyenne}</div></div>
       </div>
       <div class="list">
         ${alerts.map((a) => `
@@ -182,7 +185,7 @@ async function renderAlertes(body, ctx) {
             <span style="font-size:20px">${icon[a.type] || "⚠️"}</span>
             <div class="grow"><div class="title">${escapeHtml(a.title)}</div><div class="meta">${escapeHtml(a.detail)}</div></div>
             <span class="pill prio-${a.priority}">${a.priority}</span>
-          </div>`).join("") || `<p class="empty">Aucune alerte operationnelle.</p>`}
+          </div>`).join("") || `<p class="empty">Aucune alerte opérationnelle.</p>`}
       </div>`;
     body.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => ctx.navigate(b.dataset.go)));
   }
@@ -245,7 +248,7 @@ function drawBars(canvas, data, highlightHour) {
   open.forEach((d, i) => {
     const bh = (d.count / max) * plotH;
     const x = pad + i * bw, y = pad + plotH - bh;
-    ctx.fillStyle = d.hour === highlightHour ? "#0e9f6e" : "#dbe3ee";
+    ctx.fillStyle = d.hour === highlightHour ? "#0e7a57" : "#dce8dd";
     const r = Math.min(3, bh);
     ctx.beginPath();
     ctx.moveTo(x + 2, y + bh); ctx.lineTo(x + 2, y + r);
@@ -261,12 +264,14 @@ export const managerModule = {
     { key: "dashboard", label: "Tableau de bord", icon: "📊" },
     { key: "rayons", label: "Performance rayons", icon: "🏷️" },
     { key: "heatmap", label: "Heatmap des flux", icon: "🗺️" },
-    { key: "alertes", label: "Alertes operationnelles", icon: "🚨" },
+    { key: "editeur", label: "Éditeur de plan", icon: "🧩" },
+    { key: "alertes", label: "Alertes opérationnelles", icon: "🚨" },
   ],
   pages: {
     dashboard: { title: "Tableau de bord", subtitle: "Pilotage temps reel du magasin", render: renderDashboard },
     rayons: { title: "Performance des rayons", subtitle: "Visites, recherches et demandes", render: renderRayons },
     heatmap: { title: "Heatmap des flux", subtitle: "Zones chaudes, froides et congestions", render: renderHeatmap },
-    alertes: { title: "Alertes operationnelles", subtitle: "Priorisez les actions", render: renderAlertes },
+    editeur: { title: "Éditeur de plan", subtitle: "Dessinez le circuit du magasin et exportez-le en JSON", render: renderLayoutEditor },
+    alertes: { title: "Alertes opérationnelles", subtitle: "Priorisez les actions", render: renderAlertes },
   },
 };

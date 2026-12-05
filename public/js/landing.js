@@ -30,10 +30,10 @@ function miniKpiSvg() {
 }
 
 const STOPS = [
-  { frac: 0.1, n: 1, rayon: "Fruits & Legumes", aisle: "Allee A" },
-  { frac: 0.3, n: 2, rayon: "Cremerie & Frais", aisle: "Allee B" },
-  { frac: 0.52, n: 3, rayon: "Epicerie salee", aisle: "Allee C" },
-  { frac: 0.72, n: 4, rayon: "Boissons", aisle: "Allee D" },
+  { frac: 0.1, n: 1, rayon: "Fruits & Légumes", aisle: "Allée A" },
+  { frac: 0.3, n: 2, rayon: "Crémerie & Frais", aisle: "Allée B" },
+  { frac: 0.52, n: 3, rayon: "Épicerie salée", aisle: "Allée C" },
+  { frac: 0.72, n: 4, rayon: "Boissons", aisle: "Allée D" },
   { frac: 0.99, n: 5, rayon: "Caisse rapide", aisle: "Scan & Go" },
 ];
 
@@ -75,27 +75,45 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
 
       <nav class="lp-nav" id="lp-nav">
         <div class="logo"><span class="logo-mark">S</span> SmartWay</div>
-        <button class="btn btn-primary btn-sm" id="lp-cta-top">Essayer la demo</button>
-        <button class="btn btn-ghost btn-sm lp-cta-guided" id="lp-cta-guided">▶ Presentation guidee</button>
+        <div class="lp-nav-actions">
+          <button class="btn btn-ghost btn-sm lp-cta-guided" id="lp-cta-guided">Présentation guidée</button>
+          <button class="btn btn-primary btn-sm" id="lp-cta-top">Essayer la démo</button>
+        </div>
       </nav>
 
       <!-- HERO -->
       <section class="lp-scene lp-hero-scene">
         <div class="lp-hero" id="lp-hero">
+          <div class="lp-hero-glow"></div>
+          <div class="lp-float-card one">
+            <div class="fc-kicker">Temps gagné</div>
+            <div class="fc-value">−<em>35%</em> de marche</div>
+            <div class="fc-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="lp-float-card two">
+            <div class="fc-kicker">En direct</div>
+            <div class="fc-value">Caisse <em>3 min</em></div>
+            <div class="fc-bar"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
           <div class="lp-hero-inner">
-            <span class="lp-eyebrow">RetailTech · Experience V1</span>
+            <span class="lp-eyebrow">Pour le magasin</span>
             <h1 class="lp-title">SMART<span class="lp-title-accent">WAY</span></h1>
             <p class="lp-tagline">Le magasin intelligent, pour tous ses acteurs.</p>
             <p class="lp-slogan">« Chaque pas compte. »</p>
             <div class="lp-hero-profiles">
               <button class="lp-prof client" data-role="client"><span class="lp-prof-ico">${ICONS.cart}</span><b>Client</b><small>Gagner du temps</small></button>
-              <button class="lp-prof collaborateur" data-role="collaborateur"><span class="lp-prof-ico">${ICONS.box}</span><b>Collaborateur</b><small>Gagner en efficacite</small></button>
+              <button class="lp-prof collaborateur" data-role="collaborateur"><span class="lp-prof-ico">${ICONS.box}</span><b>Collaborateur</b><small>Gagner en efficacité</small></button>
               <button class="lp-prof manager" data-role="manager"><span class="lp-prof-ico">${ICONS.chart}</span><b>Manager</b><small>Piloter le magasin</small></button>
             </div>
+            <div class="lp-trust">
+              <span class="lp-trust-item"><b>8</b> rayons cartographiés</span>
+              <span class="lp-trust-item"><b>5</b> caisses en direct</span>
+              <span class="lp-trust-item"><b>100%</b> démo interactive</span>
+            </div>
           </div>
-          <button class="lp-scroll-hint" id="lp-hint" aria-label="Defiler vers le bas">
+          <button class="lp-scroll-hint" id="lp-hint" aria-label="Défiler vers le bas">
             <span class="lp-mouse"><span class="lp-wheel"></span></span>
-            <span class="lp-hint-txt">Decouvrir l'experience</span>
+            <span class="lp-hint-txt">Découvrir l'expérience</span>
           </button>
         </div>
       </section>
@@ -103,13 +121,13 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
       <!-- STATEMENTS (le fond plein ecran illustre chaque message) -->
       <section class="lp-scene lp-statements" id="lp-statements">
         <div class="lp-statement reveal">
-          <div class="lp-stat-txt"><span class="lp-stat-num">−30%</span><h2>de temps perdu en magasin</h2><p>Le bon produit, le bon chemin, la bonne caisse — sans hesiter.</p></div>
+          <div class="lp-stat-txt"><span class="lp-stat-num">5</span><h2>arrêts, un seul chemin</h2><p>La liste devient un itinéraire. Dans la démo, cinq arrêts se tracent jusqu'à la caisse la plus courte.</p></div>
         </div>
         <div class="lp-statement reveal" data-align="right">
-          <div class="lp-stat-txt"><span class="lp-stat-num">+1</span><h2>collaborateur augmente</h2><p>Demandes clients, ruptures et reassorts priorises en temps reel.</p></div>
+          <div class="lp-stat-txt"><span class="lp-stat-num">1</span><h2>demande, traitée en direct</h2><p>Le client appelle. Le collaborateur voit la rupture, le rayon et l'urgence, puis clôture.</p></div>
         </div>
         <div class="lp-statement reveal">
-          <div class="lp-stat-txt"><span class="lp-stat-num">360°</span><h2>de vision pour le manager</h2><p>Frequentation, performance des rayons et heatmap des flux.</p></div>
+          <div class="lp-stat-txt"><span class="lp-stat-num">3</span><h2>espaces, une même visite</h2><p>Client, collaborateur et manager suivent la même demande. Les chiffres sont simulés et bougent en direct.</p></div>
         </div>
       </section>
 
@@ -119,10 +137,10 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
           <div class="lp-circuit-copy">
             <span class="lp-eyebrow">Le circuit, dans votre poche</span>
             <h2>Suivez le <span class="lp-title-accent">chemin le plus court</span>.</h2>
-            <p>Votre liste devient un parcours optimise. SmartWay trace l'itineraire, arret par arret, jusqu'a la caisse la plus rapide.</p>
+            <p>Votre liste devient un parcours optimisé. SmartWay trace l'itinéraire, arrêt par arrêt, jusqu'à la caisse la plus rapide.</p>
             <div class="lp-circuit-kpis">
-              <div><b id="lp-eta">12</b><span>min estimees</span></div>
-              <div><b id="lp-count">0/5</b><span>arrets</span></div>
+              <div><b id="lp-eta">12</b><span>min estimées</span></div>
+              <div><b id="lp-count">0/5</b><span>arrêts</span></div>
               <div><b id="lp-dist">320</b><span>m</span></div>
             </div>
           </div>
@@ -130,7 +148,8 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
           <div class="lp-phone">
             <div class="lp-phone-notch"></div>
             <div class="lp-phone-screen">
-              <div class="lp-app-bar"><span class="logo-mark sm">S</span><div><b>Mon parcours</b><small id="lp-next">Direction Fruits &amp; Legumes</small></div><span class="lp-app-eta" id="lp-app-eta">12 min</span></div>
+              <div class="lp-phone-status"><span>9:41</span><span class="signal">▮▮▮ ⌁ ▰</span></div>
+              <div class="lp-app-bar"><span class="logo-mark sm">S</span><div class="lp-app-titles"><b>Mon parcours</b><small id="lp-next">Fruits &amp; Légumes</small></div><span class="lp-app-eta" id="lp-app-eta">12 min</span></div>
               <svg class="lp-map" viewBox="0 0 340 660" preserveAspectRatio="xMidYMid meet">
                 <rect x="0" y="0" width="340" height="660" rx="18" class="lp-floor"/>
                 ${shelfRects()}
@@ -141,7 +160,7 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
                 <g id="lp-stops"></g>
                 <circle id="lp-shopper" class="lp-shopper" r="9" cx="40" cy="590"/>
               </svg>
-              <div class="lp-app-foot" id="lp-foot">Prochain arret : <b>Fruits &amp; Legumes</b></div>
+              <div class="lp-app-foot" id="lp-foot">Prochain arrêt : <b>Fruits &amp; Légumes</b></div>
             </div>
           </div>
 
@@ -153,15 +172,14 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
 
       <!-- FONCTIONNALITES -->
       <section class="lp-scene lp-features">
-        <span class="lp-eyebrow reveal">Sous le capot</span>
-        <h2 class="lp-section-title reveal">Tout ce que SmartWay orchestre en coulisses.</h2>
+        <span class="lp-eyebrow reveal">Dans le magasin</span>
+        <h2 class="lp-section-title reveal">Ce que SmartWay rend simple, pour chacun.</h2>
         <div class="lp-feature-grid">
           <div class="lp-feature wide reveal">
-            <div class="lp-feature-viz photo"><img src="img/landing/route-plan.png" alt="Plan de magasin avec itineraires lumineux" loading="lazy" /></div>
             <div class="lp-feature-body">
               <span class="f-icon">${ICONS.route}</span>
-              <h3>Parcours optimise</h3>
-              <p>La liste de courses devient un itineraire calcule rayon par rayon, jusqu'a la caisse la plus rapide.</p>
+              <h3>Parcours optimisé</h3>
+              <p>La liste de courses devient un itinéraire calculé rayon par rayon, jusqu'à la caisse la plus rapide.</p>
             </div>
           </div>
           <div class="lp-feature wide reveal">
@@ -169,13 +187,13 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
             <div class="lp-feature-body">
               <span class="f-icon">${ICONS.chart}</span>
               <h3>Flux &amp; heatmap</h3>
-              <p>Frequentation et zones chaudes du magasin, rafraichies en continu pour le manager.</p>
+              <p>Fréquentation et zones chaudes du magasin, rafraîchies en continu pour le manager.</p>
             </div>
           </div>
           <div class="lp-feature reveal">
             <span class="f-icon">${ICONS.scan}</span>
             <h3>Scan &amp; Go</h3>
-            <p>Le client scanne, paie et sort — zero file d'attente.</p>
+            <p>Le client scanne ses articles et voit un paiement simulé, sans passer par la file.</p>
           </div>
           <div class="lp-feature reveal">
             <span class="f-icon">${ICONS.help}</span>
@@ -185,27 +203,27 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
           <div class="lp-feature reveal">
             <span class="f-icon">${ICONS.alert}</span>
             <h3>Alertes stock</h3>
-            <p>Ruptures detectees et reassorts priorises automatiquement.</p>
+            <p>Ruptures détectées et réassorts priorisés automatiquement.</p>
           </div>
           <div class="lp-feature reveal">
             <span class="f-icon">${ICONS.heatmap}</span>
-            <h3>Heatmap des flux</h3>
-            <p>Les zones chaudes du magasin, visibles d'un coup d'oeil.</p>
+            <h3>Pilotage magasin</h3>
+            <p>Visiteurs, panier moyen et files d'attente, lus en une vue par le manager.</p>
           </div>
         </div>
       </section>
 
       <!-- CTA / PROFILS -->
       <section class="lp-scene profiles lp-final" id="profiles">
-        <span class="lp-eyebrow reveal">A vous de jouer</span>
-        <h2 class="reveal">Choisissez votre role, entrez dans le magasin.</h2>
-        <p class="sub reveal">Trois espaces, une meme experience — la demo est ouverte.</p>
+        <span class="lp-eyebrow reveal">À vous de jouer</span>
+        <h2 class="reveal">Choisissez votre rôle, entrez dans le magasin.</h2>
+        <p class="sub reveal">Trois espaces, une même visite. Données fictives, paiement simulé.</p>
         <div class="profile-grid">
-          <button class="profile-card client reveal" data-role="client"><div class="p-icon">${ICONS.cart}</div><h3>Client</h3><p>Je prepare ma liste, je lance mon parcours et je fais mes courses plus vite.</p><span class="enter">Entrer →</span></button>
-          <button class="profile-card collaborateur reveal" data-role="collaborateur"><div class="p-icon">${ICONS.box}</div><h3>Collaborateur</h3><p>Je traite les demandes clients et je gere stocks et reassorts.</p><span class="enter">Entrer →</span></button>
-          <button class="profile-card manager reveal" data-role="manager"><div class="p-icon">${ICONS.chart}</div><h3>Manager</h3><p>Je pilote l'activite, j'analyse les rayons et je suis les alertes.</p><span class="enter">Entrer →</span></button>
+          <button class="profile-card client reveal" data-role="client"><div class="p-icon">${ICONS.cart}</div><h3>Client</h3><p>Je prépare ma liste, je lance mon parcours et je fais mes courses plus vite.</p><span class="enter">Entrer →</span></button>
+          <button class="profile-card collaborateur reveal" data-role="collaborateur"><div class="p-icon">${ICONS.box}</div><h3>Collaborateur</h3><p>Je traite les demandes clients et je gère stocks et réassorts.</p><span class="enter">Entrer →</span></button>
+          <button class="profile-card manager reveal" data-role="manager"><div class="p-icon">${ICONS.chart}</div><h3>Manager</h3><p>Je pilote l'activité, j'analyse les rayons et je suis les alertes.</p><span class="enter">Entrer →</span></button>
         </div>
-        <div class="lp-footer">SmartWay · « Chaque pas compte. » · Demonstration — donnees fictives.</div>
+        <div class="lp-footer">SmartWay · « Chaque pas compte. » · Démonstration enseigne — données fictives, paiement simulé.</div>
       </section>
     </div>
   `);
@@ -328,11 +346,11 @@ export function mountLanding(root, { onSelectRole, onStartDemo, onStartGuided })
     appEta.textContent = `${eta} min`;
     countEl.textContent = `${done >= 5 ? 5 : done}/5`;
     if (current) {
-      nextEl.textContent = `Direction ${current.rayon}`;
-      footEl.innerHTML = `Prochain arret : <b>${current.rayon}</b>`;
+      nextEl.textContent = current.rayon;
+      footEl.innerHTML = `Prochain arrêt : <b>${current.rayon}</b>`;
     } else {
-      nextEl.textContent = "Parcours termine";
-      footEl.innerHTML = `🎉 Caisse la plus rapide atteinte`;
+      nextEl.textContent = "Parcours terminé";
+      footEl.innerHTML = `Caisse la plus rapide atteinte`;
     }
   }
 

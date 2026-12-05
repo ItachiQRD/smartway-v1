@@ -3,12 +3,14 @@
 const CART_KEY = "smartway_cart_v1";
 const ROUTE_KEY = "smartway_route_v1";
 const PROGRESS_KEY = "smartway_progress_v1";
+const SKIP_KEY = "smartway_skip_v1";
 
 export const state = {
   bootstrap: null,
   cart: new Map(),
   route: null,
   routeProgress: new Set(),
+  routeSkipped: new Set(),
   helpProductId: null,
   selectedProductId: null,
 };
@@ -27,6 +29,8 @@ export function loadClientState() {
     if (rawRoute) state.route = JSON.parse(rawRoute);
     const rawProgress = localStorage.getItem(PROGRESS_KEY);
     if (rawProgress) state.routeProgress = new Set(JSON.parse(rawProgress));
+    const rawSkip = localStorage.getItem(SKIP_KEY);
+    if (rawSkip) state.routeSkipped = new Set(JSON.parse(rawSkip));
   } catch {
     /* ignore */
   }
@@ -37,6 +41,7 @@ export function saveClientState() {
     localStorage.setItem(CART_KEY, JSON.stringify(Object.fromEntries(state.cart)));
     localStorage.setItem(ROUTE_KEY, state.route ? JSON.stringify(state.route) : "");
     localStorage.setItem(PROGRESS_KEY, JSON.stringify([...state.routeProgress]));
+    localStorage.setItem(SKIP_KEY, JSON.stringify([...state.routeSkipped]));
   } catch {
     /* ignore */
   }
@@ -46,11 +51,13 @@ export function clearClientState() {
   state.cart.clear();
   state.route = null;
   state.routeProgress.clear();
+  state.routeSkipped.clear();
   state.helpProductId = null;
   state.selectedProductId = null;
   localStorage.removeItem(CART_KEY);
   localStorage.removeItem(ROUTE_KEY);
   localStorage.removeItem(PROGRESS_KEY);
+  localStorage.removeItem(SKIP_KEY);
 }
 
 export function cartItems() {
@@ -102,10 +109,22 @@ export function replaceInCart(oldId, product) {
 export function setRoute(route) {
   state.route = route;
   state.routeProgress = new Set();
+  state.routeSkipped = new Set();
   saveClientState();
 }
 
 export function markRouteProgress(productId) {
+  state.routeSkipped.delete(productId);
   state.routeProgress.add(productId);
   saveClientState();
+}
+
+export function skipRouteStop(productId) {
+  state.routeProgress.delete(productId);
+  state.routeSkipped.add(productId);
+  saveClientState();
+}
+
+export function isStopSettled(productId) {
+  return state.routeProgress.has(productId) || state.routeSkipped.has(productId);
 }
